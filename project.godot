@@ -17,8 +17,8 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-CicloDia="*uid://dntcte0dkcb1h"
 EstadoJogo="*uid://baboexvt0ftwn"
+CicloDia="*uid://dntcte0dkcb1h"
 
 [display]
 

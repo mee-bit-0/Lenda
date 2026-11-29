@@ -5,6 +5,13 @@ enum Turno { AMANHECER, DIA, ANOITECER, NOITE }
 var turno_atual = Turno.AMANHECER
 var hora = 0
 var data = 0
+
+var troca_turno: Dictionary [ Turno, float] = {
+	Turno.AMANHECER: 5.3,
+	Turno.DIA: 8.3,
+	Turno.ANOITECER: 16.3,
+	Turno.NOITE: 18.3,
+}
 signal amanhecendo
 signal amanheceu
 signal anoitecendo
@@ -17,6 +24,7 @@ func _ready() -> void:
 	anoitecendo.connect(anoitecer)
 	anoiteceu.connect(noite)
 
+# Saídas para teste
 func amanhecer() -> void:
 	print("amanhecer")	
 func dia() -> void:
@@ -30,28 +38,24 @@ func noite() -> void:
 func _process(delta: float) -> void:
 	hora += delta * 1000
 	if hora == 24.0:
+		
 		hora = 0.0
 		data += 1
 		
-	elif hora >= 18.3:
+	elif hora >= troca_turno[Turno.NOITE] && Turno.NOITE != turno_atual:
 		turno_atual = Turno.NOITE
 		anoiteceu.emit()
 		
-	elif hora >= 14.3:
+	elif hora >= troca_turno[Turno.ANOITECER] && Turno.ANOITECER != turno_atual:
 		turno_atual = Turno.ANOITECER
 		anoitecendo.emit()
 		
-	elif hora >= 8.3: 
+	elif hora >= troca_turno[Turno.DIA] && Turno.DIA != turno_atual: 
 		turno_atual = Turno.DIA
 		amanheceu.emit()
 		
-	elif hora >= 5.0 && hora:
+	elif hora >= troca_turno[Turno.AMANHECER] && Turno.AMANHECER != turno_atual:
 		turno_atual = Turno.AMANHECER
 		amanhecendo.emit()
 		
-	
-	# Verificação de turno (saídas teste)
-	
-	
-	
 	pass

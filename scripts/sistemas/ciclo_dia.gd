@@ -28,26 +28,26 @@ func noite() -> void:
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	hora += delta
-	if hora >= 5.0:
-		turno_atual = Turno.AMANHECER
-		amanhecendo.emit()
-		
-	elif hora >= 8.3: 
-		turno_atual = Turno.DIA
-		amanheceu.emit()
-		
-	elif hora >= 14.3:
-		turno_atual = Turno.ANOITECER
-		anoitecendo.emit()
+	hora += delta * 1000
+	if hora == 24.0:
+		hora = 0.0
+		data += 1
 		
 	elif hora >= 18.3:
 		turno_atual = Turno.NOITE
 		anoiteceu.emit()
 		
-	elif hora == 24.0:
-		hora = 0.0
-		data += 1
+	elif hora >= 14.3:
+		turno_atual = Turno.ANOITECER
+		anoitecendo.emit()
+		
+	elif hora >= 8.3: 
+		turno_atual = Turno.DIA
+		amanheceu.emit()
+		
+	elif hora >= 5.0 && hora:
+		turno_atual = Turno.AMANHECER
+		amanhecendo.emit()
 		
 	
 	# Verificação de turno (saídas teste)

@@ -10,9 +10,12 @@ script = ExtResource("1_mtgg2")
 [node name="Mundo" type="Node2D" parent="." unique_id=970970676]
 
 [node name="Neville" parent="Mundo" unique_id=350668022 instance=ExtResource("2_t4ukd")]
+z_index = 2
 position = Vector2(511, 715)
 
 [node name="Camera2D" type="Camera2D" parent="Mundo/Neville" unique_id=226184721]
 position = Vector2(0, -1)
 
 [node name="mapa" parent="Mundo" unique_id=1365364229 instance=ExtResource("2_4fhxt")]
+
+[node name="CanvasModulate" type="CanvasModulate" parent="Mundo" unique_id=976374166]

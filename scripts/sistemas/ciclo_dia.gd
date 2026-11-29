@@ -12,9 +12,20 @@ signal anoiteceu
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass
-	
+	amanheceu.connect(amanhecer)
+	amanheceu.connect(dia)
+	anoitecendo.connect(anoitecer)
+	anoiteceu.connect(noite)
 
+func amanhecer() -> void:
+	print("amanhecer")	
+func dia() -> void:
+	print("dia")
+func anoitecer() -> void:
+	print("anoitecer")
+func noite() -> void:
+	print("noite")
+	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	hora += delta
@@ -38,4 +49,9 @@ func _process(delta: float) -> void:
 		hora = 0.0
 		data += 1
 		
+	
+	# Verificação de turno (saídas teste)
+	
+	
+	
 	pass

@@ -30,9 +30,6 @@ func _ready() -> void:
 	anoitecendo.connect(anoitecer)
 	anoiteceu.connect(noite)
 	
-	print(Engine.get_frames_per_second())
-	print(Engine.time_scale)
-
 # Saídas para teste
 func amanhecer() -> void:
 	print("amanhecer")	

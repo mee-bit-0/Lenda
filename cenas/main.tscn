@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bm2auy11uewh3" path="res://scripts/main.gd" id="1_mtgg2"]
 [ext_resource type="PackedScene" uid="uid://46rln06cyswx" path="res://cenas/cenarios/mapa.tscn" id="2_4fhxt"]
 [ext_resource type="PackedScene" uid="uid://ci141aoxn8i21" path="res://cenas/entidades/jogador/Jogador.tscn" id="2_t4ukd"]
+[ext_resource type="PackedScene" uid="uid://k2simmapu6tp" path="res://cenas/itens/item.tscn" id="4_b30p5"]
 
 [node name="Main" type="Node" unique_id=536813377]
 script = ExtResource("1_mtgg2")
@@ -19,3 +20,6 @@ position = Vector2(0, -1)
 [node name="mapa" parent="Mundo" unique_id=1365364229 instance=ExtResource("2_4fhxt")]
 
 [node name="CanvasModulate" type="CanvasModulate" parent="Mundo" unique_id=976374166]
+
+[node name="Item" parent="Mundo" unique_id=1329704451 instance=ExtResource("4_b30p5")]
+position = Vector2(27, -11)

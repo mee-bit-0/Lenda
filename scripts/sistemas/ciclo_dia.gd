@@ -5,6 +5,8 @@ const H_POR_SEG = 24.0 / DURACAO_DIA_S # horas no jogo / segundos (tempo real)
 
 enum Turno { AMANHECER, DIA, ANOITECER, NOITE }
 
+@onready var jogador = $Jogador
+
 # hora de inicio do estado em decimal
 var troca_turno: Dictionary [Turno, float] = {
 	Turno.AMANHECER: 5.5,
@@ -47,11 +49,13 @@ func noite() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame. delta = 0.016
 func _process(delta: float) -> void:
 	
+	jogador.Saciedade -= 0.00001
 	hora += H_POR_SEG * delta
 	if hora >= 24.0:
 		
 		hora -= 24.0
 		data += 1
+
 
 	# Confere troca de turno e emite sinal
 	elif hora >= troca_turno[Turno.NOITE]:

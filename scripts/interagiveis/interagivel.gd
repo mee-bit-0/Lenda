@@ -3,12 +3,19 @@ extends Area2D
 
 func interagir():
 	pass
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+	
+func interagir_secundario():
 	pass
+
+func texto_principal():
+	pass
+	
+func texto_secundario():
+	pass
+
+func tocar_musica():
+	pass
+
+func comer():
+	pass
+	

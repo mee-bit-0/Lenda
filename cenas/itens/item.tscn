@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://k2simmapu6tp"]
+
+[ext_resource type="Script" uid="uid://ik5shlucaunm" path="res://scripts/interagiveis/item.gd" id="1_lqiqo"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3cibl"]
+
+[node name="Item" type="Area2D" unique_id=1329704451]
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("1_lqiqo")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=901890249]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=35288088]
+shape = SubResource("CircleShape2D_3cibl")

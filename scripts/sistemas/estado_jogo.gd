@@ -3,13 +3,12 @@ extends Node
 #=======================INVENTARIO==========================
 signal inventario_alterado
 
-enum Itens { MADEIRA, ESTACA, DISCO, ALHO, ENLATADO }
 var inventario = { 
-	Itens.MADEIRA: 0, 
-	Itens.ESTACA: 0, 
-	Itens.DISCO: 0, 
-	Itens.ALHO: 0, 
-	Itens.ENLATADO: 0 }
+	DadosItens.Itens.MADEIRA: 0, 
+	DadosItens.Itens.ESTACA: 0, 
+	DadosItens.Itens.DISCO: 0, 
+	DadosItens.Itens.ALHO: 0, 
+	DadosItens.Itens.ENLATADO: 0 }
 
 func coletar(item, qtd):
 	if qtd > 0:

@@ -13,8 +13,13 @@ const TEXTURAS = {  # carregar texturas
 }
 
 func _ready() -> void:
-	
 	#atribui a textura certa ao item selecionado
 	textura.texture = TEXTURAS[tipo_item]
 	
-	pass 
+func interagir():
+	EstadoJogo.coletar(tipo_item, quantidade)
+	queue_free()
+
+func texto_principal():
+	return "[E] Coletar"
+	

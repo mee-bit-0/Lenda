@@ -8,14 +8,7 @@ func interagir_secundario():
 	pass
 
 func texto_principal():
-	pass
+	return ""
 	
 func texto_secundario():
-	pass
-
-func tocar_musica():
-	pass
-
-func comer():
-	pass
-	
+	return ""

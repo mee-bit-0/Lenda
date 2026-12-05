@@ -1,5 +1,6 @@
 extends CharacterBody2D
 @onready var animacao = $AnimatedSprite2D
+@onready var areainteracao = $AreaInteracao
 
 const SPEED = 100.0
 const VIDA_MAX = 10
@@ -11,6 +12,8 @@ var anim: String
 var vida: int = VIDA_MAX
 var sanidade: int = SANIDADE_MAX
 @export var saciedade: int = SACIEDADE_MAX
+var interagiveis = []
+var alvo = null
 
 func _physics_process(_delta: float) -> void: #roda todo frame
 	#================MOVIMENTO===================
@@ -34,6 +37,34 @@ func _physics_process(_delta: float) -> void: #roda todo frame
 	
 	#====================SANIDADE=====================
 	
+	
 	animacao.play(anim)
 	#faz mover de acordo com velocity e cuida da colisao
 	move_and_slide()
+
+func atualizar_alvo():
+	if interagiveis.is_empty():
+		alvo = null
+	else:
+		for interagivel in interagiveis:
+			var d = position.distance_to(interagivel.global_position)
+			var prox = 100000000000
+			if d < prox:
+				prox = d
+				alvo = interagivel
+
+#===================+INTERAÇAo=======================
+func _on_area_interacao_area_entered(area: Area2D) -> void:
+	if area is Interagivel:
+		interagiveis.append(area)
+		atualizar_alvo()
+		print(area.name)
+
+func _on_area_interacao_area_exited(area: Area2D) -> void:
+	interagiveis.erase(area)
+	atualizar_alvo()
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("interagir") && is_instance_valid(alvo):
+		alvo.interagir()
+		atualizar_alvo()

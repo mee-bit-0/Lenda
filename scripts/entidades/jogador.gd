@@ -7,13 +7,14 @@ const VIDA_MAX = 10
 const SANIDADE_MAX = 10
 const SACIEDADE_MAX = 10
 
+var interagiveis = []
+var alvo = null
+
 var virado: String = "d"
 var anim: String
 var vida: int = VIDA_MAX
 var sanidade: int = SANIDADE_MAX
 @export var saciedade: int = SACIEDADE_MAX
-var interagiveis = []
-var alvo = null
 
 func _physics_process(_delta: float) -> void: #roda todo frame
 	#================MOVIMENTO===================
@@ -41,7 +42,7 @@ func _physics_process(_delta: float) -> void: #roda todo frame
 	animacao.play(anim)
 	#faz mover de acordo com velocity e cuida da colisao
 	move_and_slide()
-
+#========================ALVO DA INTERAÇAO=========================
 func atualizar_alvo():
 	if interagiveis.is_empty():
 		alvo = null
